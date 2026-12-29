@@ -46,3 +46,15 @@ FILE_FORMAT = (
     FORMAT_NAME = CSV_FORMAT
 )
 ON_ERROR = 'ABORT_STATEMENT';
+
+
+/*--------------------------------------------------------------
+Carga de pedidos
+--------------------------------------------------------------*/
+
+COPY INTO OLIST_ORDERS
+FROM @RAW_STAGE/olist_orders_dataset.csv.gz
+FILE_FORMAT = (
+    FORMAT_NAME = CSV_FORMAT
+)
+ON_ERROR = 'ABORT_STATEMENT';

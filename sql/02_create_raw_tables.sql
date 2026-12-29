@@ -64,3 +64,25 @@ CREATE OR REPLACE TABLE PRODUCT_CATEGORY_NAME_TRANSLATION (
     PRODUCT_CATEGORY_NAME VARCHAR,
     PRODUCT_CATEGORY_NAME_ENGLISH VARCHAR
 );
+
+
+/*--------------------------------------------------------------
+Tabla: OLIST_ORDERS
+
+Fuente:
+    olist_orders_dataset.csv
+
+Descripción:
+Contiene el estado y las marcas de tiempo de cada pedido.
+--------------------------------------------------------------*/
+
+CREATE OR REPLACE TABLE OLIST_ORDERS (
+    ORDER_ID VARCHAR,
+    CUSTOMER_ID VARCHAR,
+    ORDER_STATUS VARCHAR,
+    ORDER_PURCHASE_TIMESTAMP VARCHAR,
+    ORDER_APPROVED_AT VARCHAR,
+    ORDER_DELIVERED_CARRIER_DATE VARCHAR,
+    ORDER_DELIVERED_CUSTOMER_DATE VARCHAR,
+    ORDER_ESTIMATED_DELIVERY_DATE VARCHAR
+);
