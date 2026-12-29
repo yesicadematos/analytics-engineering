@@ -86,3 +86,91 @@ CREATE OR REPLACE TABLE OLIST_ORDERS (
     ORDER_DELIVERED_CUSTOMER_DATE VARCHAR,
     ORDER_ESTIMATED_DELIVERY_DATE VARCHAR
 );
+
+
+/*--------------------------------------------------------------
+Tabla: OLIST_GEOLOCATION
+
+Fuente:
+    olist_geolocation_dataset.csv
+--------------------------------------------------------------*/
+
+CREATE OR REPLACE TABLE OLIST_GEOLOCATION (
+    GEOLOCATION_ZIP_CODE_PREFIX VARCHAR,
+    GEOLOCATION_LAT VARCHAR,
+    GEOLOCATION_LNG VARCHAR,
+    GEOLOCATION_CITY VARCHAR,
+    GEOLOCATION_STATE VARCHAR
+);
+
+
+/*--------------------------------------------------------------
+Tabla: OLIST_ORDER_ITEMS
+
+Fuente:
+    olist_order_items_dataset.csv
+--------------------------------------------------------------*/
+
+CREATE OR REPLACE TABLE OLIST_ORDER_ITEMS (
+    ORDER_ID VARCHAR,
+    ORDER_ITEM_ID VARCHAR,
+    PRODUCT_ID VARCHAR,
+    SELLER_ID VARCHAR,
+    SHIPPING_LIMIT_DATE VARCHAR,
+    PRICE VARCHAR,
+    FREIGHT_VALUE VARCHAR
+);
+
+
+/*--------------------------------------------------------------
+Tabla: OLIST_ORDER_PAYMENTS
+
+Fuente:
+    olist_order_payments_dataset.csv
+--------------------------------------------------------------*/
+
+CREATE OR REPLACE TABLE OLIST_ORDER_PAYMENTS (
+    ORDER_ID VARCHAR,
+    PAYMENT_SEQUENTIAL VARCHAR,
+    PAYMENT_TYPE VARCHAR,
+    PAYMENT_INSTALLMENTS VARCHAR,
+    PAYMENT_VALUE VARCHAR
+);
+
+
+/*--------------------------------------------------------------
+Tabla: OLIST_ORDER_REVIEWS
+
+Fuente:
+    olist_order_reviews_dataset.csv
+--------------------------------------------------------------*/
+
+CREATE OR REPLACE TABLE OLIST_ORDER_REVIEWS (
+    REVIEW_ID VARCHAR,
+    ORDER_ID VARCHAR,
+    REVIEW_SCORE VARCHAR,
+    REVIEW_COMMENT_TITLE VARCHAR,
+    REVIEW_COMMENT_MESSAGE VARCHAR,
+    REVIEW_CREATION_DATE VARCHAR,
+    REVIEW_ANSWER_TIMESTAMP VARCHAR
+);
+
+
+/*--------------------------------------------------------------
+Tabla: OLIST_PRODUCTS
+
+Fuente:
+    olist_products_dataset.csv
+--------------------------------------------------------------*/
+
+CREATE OR REPLACE TABLE OLIST_PRODUCTS (
+    PRODUCT_ID VARCHAR,
+    PRODUCT_CATEGORY_NAME VARCHAR,
+    PRODUCT_NAME_LENGHT VARCHAR,
+    PRODUCT_DESCRIPTION_LENGHT VARCHAR,
+    PRODUCT_PHOTOS_QTY VARCHAR,
+    PRODUCT_WEIGHT_G VARCHAR,
+    PRODUCT_LENGTH_CM VARCHAR,
+    PRODUCT_HEIGHT_CM VARCHAR,
+    PRODUCT_WIDTH_CM VARCHAR
+);

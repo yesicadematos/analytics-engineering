@@ -58,3 +58,63 @@ FILE_FORMAT = (
     FORMAT_NAME = CSV_FORMAT
 )
 ON_ERROR = 'ABORT_STATEMENT';
+
+
+/*--------------------------------------------------------------
+Carga de geolocalización
+--------------------------------------------------------------*/
+
+COPY INTO OLIST_GEOLOCATION
+FROM @RAW_STAGE/olist_geolocation_dataset.csv.gz
+FILE_FORMAT = (
+    FORMAT_NAME = CSV_FORMAT
+)
+ON_ERROR = 'ABORT_STATEMENT';
+
+
+/*--------------------------------------------------------------
+Carga de artículos de pedidos
+--------------------------------------------------------------*/
+
+COPY INTO OLIST_ORDER_ITEMS
+FROM @RAW_STAGE/olist_order_items_dataset.csv.gz
+FILE_FORMAT = (
+    FORMAT_NAME = CSV_FORMAT
+)
+ON_ERROR = 'ABORT_STATEMENT';
+
+
+/*--------------------------------------------------------------
+Carga de pagos de pedidos
+--------------------------------------------------------------*/
+
+COPY INTO OLIST_ORDER_PAYMENTS
+FROM @RAW_STAGE/olist_order_payments_dataset.csv.gz
+FILE_FORMAT = (
+    FORMAT_NAME = CSV_FORMAT
+)
+ON_ERROR = 'ABORT_STATEMENT';
+
+
+/*--------------------------------------------------------------
+Carga de reseñas de pedidos
+--------------------------------------------------------------*/
+
+COPY INTO OLIST_ORDER_REVIEWS
+FROM @RAW_STAGE/olist_order_reviews_dataset.csv.gz
+FILE_FORMAT = (
+    FORMAT_NAME = CSV_FORMAT
+)
+ON_ERROR = 'ABORT_STATEMENT';
+
+
+/*--------------------------------------------------------------
+Carga de productos
+--------------------------------------------------------------*/
+
+COPY INTO OLIST_PRODUCTS
+FROM @RAW_STAGE/olist_products_dataset.csv.gz
+FILE_FORMAT = (
+    FORMAT_NAME = CSV_FORMAT
+)
+ON_ERROR = 'ABORT_STATEMENT';
