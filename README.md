@@ -1,24 +1,45 @@
-# analytics-engineering
 # Analytics Engineering con Snowflake y dbt
 
-Proyecto personal para practicar un proceso de datos desde cero, con el
-dataset público de e-commerce de Olist.
+Proyecto personal con el dataset público de e-commerce de Olist.
 
 ## Flujo
-CSV → script en Python → stage de Snowflake → tablas RAW → dbt (próximo paso)
+- **Snowflake:** CSV → script en Python → stage → tablas RAW
+- **Local:** CSV → DuckDB → staging → marts, con dbt
 
-## Estado
-- [x] Configuración de Snowflake y conexión con dbt
-- [x] Subida de los archivos al stage con Python (`PUT`)
-- [x] Scripts de creación y carga para clientes, vendedores, categorías y pedidos
-- [x] Validación del archivo de pedidos: filas, duplicados y nulos
-- [ ] Ejecutar la carga de pedidos en Snowflake y comparar con el origen
-- [ ] Cargar las tablas restantes
-- [ ] Modelos y tests en dbt
+Los modelos se desarrollaron y probaron en DuckDB porque la cuenta de
+prueba de Snowflake venció. Falta ejecutarlos en Snowflake.
 
-## Estructura
-- `sql/`: configuración, creación y carga de tablas
-- `scripts/`: subida de archivos y validación
-- `docs/`: decisiones y documentación
+## Modelos
+- `staging`: 8 vistas con nombres y tipos corregidos
+- `dim_products`: una fila por producto, con categoría en inglés
+- `fct_orders`: una fila por pedido, con ítems, envío y pagos
 
-Los CSV no se incluyen en la versión actual del repositorio.
+## Validación
+- 15 tests de dbt
+- Totales comparados con el origen: 99.441 pedidos y 32.951 productos
+
+## Hallazgos de calidad
+- 8 pedidos figuran como entregados, pero sin fecha de entrega
+- `review_id` se repite en el origen
+- 2 categorías no tienen traducción
+
+## Cómo ejecutarlo
+1. Descargar los CSV de Olist en `data/raw/`
+2. `pip install dbt-duckdb`
+3. Crear `profiles.yml` en la raíz:
+
+```yaml
+analytics_engineering:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: data/processed/olist.duckdb
+```
+
+4. `dbt build`
+
+## Pendiente
+- [ ] Ejecutar las cargas restantes y los modelos en Snowflake
+
+Desarrollado con apoyo de herramientas de IA, con revisión y validación propia.
