@@ -239,3 +239,5 @@ debug*.txt
 # Mantener las carpetas aunque estén vacías
 !data/raw/.gitkeep
 !data/processed/.gitkeep
+
+.user.yml
