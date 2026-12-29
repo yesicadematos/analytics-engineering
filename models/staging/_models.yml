@@ -1,0 +1,148 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: Pedidos tipados desde la fuente RAW.
+    columns:
+      - name: order_id
+        description: Identificador del pedido.
+        tests:
+          - not_null
+          - unique
+      - name: customer_id
+        description: Identificador del cliente asociado al pedido.
+      - name: order_status
+        description: Estado del pedido.
+      - name: order_purchase_timestamp
+        description: Fecha y hora de creación del pedido.
+      - name: order_approved_at
+        description: Fecha y hora de aprobación del pedido.
+      - name: order_delivered_carrier_date
+        description: Fecha y hora de entrega del pedido al transportista.
+      - name: order_delivered_customer_date
+        description: Fecha y hora de entrega del pedido al cliente.
+      - name: order_estimated_delivery_date
+        description: Fecha estimada de entrega del pedido.
+
+  - name: stg_customers
+    description: Clientes tipados desde la fuente RAW.
+    columns:
+      - name: customer_id
+        description: Identificador del registro del cliente.
+        tests:
+          - not_null
+          - unique
+      - name: customer_unique_id
+        description: Identificador único del cliente entre pedidos.
+      - name: customer_zip_code_prefix
+        description: Prefijo postal del cliente.
+      - name: customer_city
+        description: Ciudad del cliente.
+      - name: customer_state
+        description: Estado o provincia del cliente.
+
+  - name: stg_order_items
+    description: Artículos de pedidos tipados desde la fuente RAW.
+    columns:
+      - name: order_id
+        description: Identificador del pedido.
+        tests:
+          - relationships:
+              to: ref('stg_orders')
+              field: order_id
+      - name: order_item_id
+        description: Número secuencial del artículo dentro del pedido.
+      - name: product_id
+        description: Identificador del producto.
+        tests:
+          - relationships:
+              to: ref('stg_products')
+              field: product_id
+      - name: seller_id
+        description: Identificador del vendedor.
+      - name: shipping_limit_date
+        description: Fecha límite de envío.
+      - name: price
+        description: Precio del artículo.
+      - name: freight_value
+        description: Valor del flete del artículo.
+
+  - name: stg_order_payments
+    description: Pagos de pedidos tipados desde la fuente RAW.
+    columns:
+      - name: order_id
+        description: Identificador del pedido.
+      - name: payment_sequential
+        description: Número secuencial del pago del pedido.
+      - name: payment_type
+        description: Medio de pago utilizado.
+      - name: payment_installments
+        description: Cantidad de cuotas del pago.
+      - name: payment_value
+        description: Importe del pago.
+
+  - name: stg_order_reviews
+    description: Reseñas de pedidos tipadas desde la fuente RAW.
+    columns:
+      - name: review_id
+        description: Identificador de la reseña; puede repetirse en el origen.
+      - name: order_id
+        description: Identificador del pedido reseñado.
+      - name: review_score
+        description: Puntaje de la reseña.
+      - name: review_comment_title
+        description: Título del comentario.
+      - name: review_comment_message
+        description: Texto del comentario.
+      - name: review_creation_date
+        description: Fecha de creación de la reseña.
+      - name: review_answer_timestamp
+        description: Fecha y hora de respuesta a la reseña.
+
+  - name: stg_products
+    description: Productos tipados desde la fuente RAW, con nombres de longitud corregidos.
+    columns:
+      - name: product_id
+        description: Identificador del producto.
+        tests:
+          - not_null
+          - unique
+      - name: product_category_name
+        description: Nombre original de la categoría.
+      - name: product_name_length
+        description: Longitud del nombre del producto.
+      - name: product_description_length
+        description: Longitud de la descripción del producto.
+      - name: product_photos_qty
+        description: Cantidad de fotos del producto.
+      - name: product_weight_g
+        description: Peso del producto en gramos.
+      - name: product_length_cm
+        description: Largo del producto en centímetros.
+      - name: product_height_cm
+        description: Alto del producto en centímetros.
+      - name: product_width_cm
+        description: Ancho del producto en centímetros.
+
+  - name: stg_sellers
+    description: Vendedores tipados desde la fuente RAW.
+    columns:
+      - name: seller_id
+        description: Identificador del vendedor.
+        tests:
+          - not_null
+          - unique
+      - name: seller_zip_code_prefix
+        description: Prefijo postal del vendedor.
+      - name: seller_city
+        description: Ciudad del vendedor.
+      - name: seller_state
+        description: Estado o provincia del vendedor.
+
+  - name: stg_product_category_translation
+    description: Traducciones al inglés de las categorías de productos.
+    columns:
+      - name: product_category_name
+        description: Nombre original de la categoría.
+      - name: product_category_name_english
+        description: Nombre en inglés de la categoría.

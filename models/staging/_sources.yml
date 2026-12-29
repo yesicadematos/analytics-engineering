@@ -1,0 +1,30 @@
+version: 2
+
+sources:
+  - name: raw
+    database: AE_DB
+    schema: RAW
+    description: Archivos CSV originales de la capa RAW.
+    config:
+      meta:
+        external_location: "read_csv('data/raw/{name}_dataset.csv', header=true, all_varchar=true)"
+    tables:
+      - name: olist_orders
+        description: Pedidos de Olist.
+      - name: olist_customers
+        description: Clientes de Olist.
+      - name: olist_order_items
+        description: Artículos asociados a cada pedido.
+      - name: olist_order_payments
+        description: Pagos asociados a cada pedido.
+      - name: olist_order_reviews
+        description: Reseñas asociadas a cada pedido.
+      - name: olist_products
+        description: Productos de Olist.
+      - name: olist_sellers
+        description: Vendedores de Olist.
+      - name: product_category_name_translation
+        description: Traducciones de categorías de productos.
+        config:
+          meta:
+            external_location: "read_csv('data/raw/product_category_name_translation.csv', header=true, all_varchar=true)"

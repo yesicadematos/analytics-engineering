@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: dim_products
+    description: Dimensión de productos con su categoría en inglés cuando existe traducción.
+    columns:
+      - name: product_id
+        description: Identificador del producto.
+        tests:
+          - not_null
+          - unique
+      - name: product_category_name
+        description: Nombre original de la categoría.
+      - name: product_category_name_english
+        description: Nombre en inglés de la categoría; queda nulo si no hay traducción.
+      - name: product_name_length
+        description: Longitud del nombre del producto.
+      - name: product_description_length
+        description: Longitud de la descripción del producto.
+      - name: product_photos_qty
+        description: Cantidad de fotos del producto.
+      - name: product_weight_g
+        description: Peso del producto en gramos.
+      - name: product_length_cm
+        description: Largo del producto en centímetros.
+      - name: product_height_cm
+        description: Alto del producto en centímetros.
+      - name: product_width_cm
+        description: Ancho del producto en centímetros.
+
+  - name: fct_orders
+    description: Hechos de pedidos con artículos, flete y pagos agregados por pedido.
+    columns:
+      - name: order_id
+        description: Identificador del pedido.
+        tests:
+          - not_null
+          - unique
+      - name: customer_id
+        description: Identificador del cliente del pedido.
+      - name: items_count
+        description: Cantidad de artículos del pedido.
+      - name: items_amount
+        description: Suma del precio de los artículos del pedido.
+      - name: freight_amount
+        description: Suma del flete de los artículos del pedido.
+      - name: payment_amount
+        description: Suma de los pagos del pedido.
