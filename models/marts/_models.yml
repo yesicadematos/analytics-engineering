@@ -38,6 +38,12 @@ models:
           - unique
       - name: customer_id
         description: Identificador del cliente del pedido.
+      - name: order_status
+        description: Estado del pedido.
+      - name: order_purchase_timestamp
+        description: Fecha y hora de creación del pedido.
+      - name: order_delivered_customer_date
+        description: Fecha y hora de entrega del pedido al cliente.
       - name: items_count
         description: Cantidad de artículos del pedido.
       - name: items_amount

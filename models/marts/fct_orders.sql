@@ -19,6 +19,9 @@ payments_by_order as (
 select
     orders.order_id,
     orders.customer_id,
+    orders.order_status,
+    orders.order_purchase_timestamp,
+    orders.order_delivered_customer_date,
     coalesce(order_items_by_order.items_count, 0) as items_count,
     cast(
         coalesce(order_items_by_order.items_amount, cast(0 as decimal(10, 2)))

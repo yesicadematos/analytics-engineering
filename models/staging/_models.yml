@@ -11,6 +11,10 @@ models:
           - unique
       - name: customer_id
         description: Identificador del cliente asociado al pedido.
+        tests:
+          - relationships:
+              to: ref('stg_customers')
+              field: customer_id
       - name: order_status
         description: Estado del pedido.
       - name: order_purchase_timestamp
@@ -60,6 +64,10 @@ models:
               field: product_id
       - name: seller_id
         description: Identificador del vendedor.
+        tests:
+          - relationships:
+              to: ref('stg_sellers')
+              field: seller_id
       - name: shipping_limit_date
         description: Fecha límite de envío.
       - name: price
@@ -72,6 +80,10 @@ models:
     columns:
       - name: order_id
         description: Identificador del pedido.
+        tests:
+          - relationships:
+              to: ref('stg_orders')
+              field: order_id
       - name: payment_sequential
         description: Número secuencial del pago del pedido.
       - name: payment_type

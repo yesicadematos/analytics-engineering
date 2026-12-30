@@ -15,7 +15,7 @@ prueba de Snowflake venció. Falta ejecutarlos en Snowflake.
 - `fct_orders`: una fila por pedido, con ítems, envío y pagos
 
 ## Validación
-- 15 tests de dbt
+- 19 tests de dbt
 - Totales comparados con el origen: 99.441 pedidos y 32.951 productos
 
 ## Hallazgos de calidad
