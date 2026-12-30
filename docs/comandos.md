@@ -45,6 +45,15 @@ dbt build
 dbt test
 ```
 
+## Databricks
+
+```bash
+dbt debug --target databricks
+dbt build --target databricks
+```
+
+Sin `--target`, dbt usa DuckDB.
+
 Consultar sin abrir otra herramienta:
 
 ```bash

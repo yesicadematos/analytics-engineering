@@ -137,6 +137,6 @@ Forma de trabajo:
 
 ## Próximos pasos
 
-- Migrar el proyecto a Databricks y comparar los totales con los de este documento.
+- Ver la [migración a Databricks](04_databricks_migration.md).
 - Conectar Power BI a las tablas finales.
 - Automatizar la ejecución.

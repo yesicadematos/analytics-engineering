@@ -5,9 +5,10 @@ Proyecto personal con el dataset público de e-commerce de Olist.
 ## Flujo
 - **Snowflake:** CSV → script en Python → stage → tablas RAW
 - **Local:** CSV → DuckDB → staging → marts, con dbt
+- **Databricks Free Edition:** CSV → volumen `workspace.raw.landing` → 9 tablas en `workspace.raw` → dbt → `workspace.analytics` (8 vistas y 2 tablas)
 
-Los modelos se desarrollaron y probaron en DuckDB porque la cuenta de
-prueba de Snowflake venció. Falta ejecutarlos en Snowflake.
+Los modelos se desarrollaron y probaron en DuckDB, y también se ejecutaron en
+Databricks Free Edition. Falta ejecutarlos en Snowflake.
 
 ## Modelos
 - `staging`: 8 vistas con nombres y tipos corregidos
@@ -17,6 +18,7 @@ prueba de Snowflake venció. Falta ejecutarlos en Snowflake.
 ## Validación
 - 19 tests de dbt
 - Totales comparados con el origen: 99.441 pedidos y 32.951 productos
+- DuckDB y Databricks coinciden: 99.441 pedidos, 32.951 productos, 13.591.643,70 en ítems, 2.251.909,54 en envío y 16.008.872,12 en pagos
 
 ## Hallazgos de calidad
 - 8 pedidos figuran como entregados, pero sin fecha de entrega
@@ -43,6 +45,7 @@ analytics_engineering:
 - [Configuración del entorno](docs/01_project_setup.md)
 - [Carga a Snowflake](docs/02_data_ingestion.md)
 - [Modelado con dbt y DuckDB](docs/03_dbt_duckdb_local.md)
+- [Migración a Databricks](docs/04_databricks_migration.md)
 - [Guía de comandos](docs/comandos.md)
 
 ## Pendiente

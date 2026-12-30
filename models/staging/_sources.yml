@@ -2,7 +2,7 @@ version: 2
 
 sources:
   - name: raw
-    database: AE_DB
+    database: "{{ 'workspace' if target.type == 'databricks' else 'AE_DB' }}"
     schema: RAW
     description: Archivos CSV originales de la capa RAW.
     config:
