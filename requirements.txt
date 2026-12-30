@@ -1,2 +1,3 @@
 dbt-core==1.12.1
 dbt-duckdb==1.12.0
+snowflake-connector-python
