@@ -77,6 +77,30 @@ Durante este sprint se realizaron las siguientes tareas:
 
 ---
 
+## Variables de entorno
+
+Antes de ejecutar el script, definí estas variables en la terminal de PowerShell.
+`SNOWFLAKE_ACCOUNT`, `SNOWFLAKE_USER` y `SNOWFLAKE_ROLE` son obligatorias; las
+demás son opcionales y usan valores por defecto si no se definen.
+
+```powershell
+$env:SNOWFLAKE_ACCOUNT = "tu-cuenta"
+$env:SNOWFLAKE_USER = "tu-usuario"
+$env:SNOWFLAKE_ROLE = "tu-rol"
+$env:SNOWFLAKE_WAREHOUSE = "COMPUTE_WH"
+$env:SNOWFLAKE_DATABASE = "AE_DB"
+$env:SNOWFLAKE_SCHEMA = "RAW"
+$env:SNOWFLAKE_STAGE = "RAW_STAGE"
+
+python scripts/upload_files_to_stage.py
+```
+
+La contraseña se solicita al ejecutar el script y no se guarda en una variable
+de entorno. `.env.example` contiene nombres y valores ficticios como referencia;
+el script no carga ese archivo automáticamente.
+
+---
+
 ## Validación
 
 La carga fue validada ejecutando:

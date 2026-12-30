@@ -13,6 +13,7 @@ Autenticación:
 - Todavía no se cargan datos en tablas; únicamente se suben archivos al stage.
 """
 
+import os
 from getpass import getpass
 from pathlib import Path
 
@@ -23,13 +24,13 @@ import snowflake.connector
 # 1. Configuración de Snowflake
 # ------------------------------------------------------------------
 
-SNOWFLAKE_ACCOUNT = "obocmqd-qp20942"
-SNOWFLAKE_USER = "DEMATOSYESICA"
-SNOWFLAKE_ROLE = "ACCOUNTADMIN"
-SNOWFLAKE_WAREHOUSE = "COMPUTE_WH"
-SNOWFLAKE_DATABASE = "AE_DB"
-SNOWFLAKE_SCHEMA = "RAW"
-SNOWFLAKE_STAGE = "RAW_STAGE"
+SNOWFLAKE_ACCOUNT = os.getenv("SNOWFLAKE_ACCOUNT")
+SNOWFLAKE_USER = os.getenv("SNOWFLAKE_USER")
+SNOWFLAKE_ROLE = os.getenv("SNOWFLAKE_ROLE")
+SNOWFLAKE_WAREHOUSE = os.getenv("SNOWFLAKE_WAREHOUSE", "COMPUTE_WH")
+SNOWFLAKE_DATABASE = os.getenv("SNOWFLAKE_DATABASE", "AE_DB")
+SNOWFLAKE_SCHEMA = os.getenv("SNOWFLAKE_SCHEMA", "RAW")
+SNOWFLAKE_STAGE = os.getenv("SNOWFLAKE_STAGE", "RAW_STAGE")
 
 
 # ------------------------------------------------------------------
@@ -79,6 +80,21 @@ def upload_files() -> None:
     OVERWRITE = TRUE:
         Reemplaza el archivo del stage cuando ya existe.
     """
+
+    required_settings = {
+        "SNOWFLAKE_ACCOUNT": SNOWFLAKE_ACCOUNT,
+        "SNOWFLAKE_USER": SNOWFLAKE_USER,
+        "SNOWFLAKE_ROLE": SNOWFLAKE_ROLE,
+    }
+    missing_settings = [
+        name for name, value in required_settings.items() if not value
+    ]
+
+    if missing_settings:
+        print("Error: faltan variables de entorno obligatorias:")
+        for name in missing_settings:
+            print(f"  - {name}")
+        raise SystemExit(1)
 
     csv_files = get_csv_files(RAW_DATA_DIRECTORY)
 
