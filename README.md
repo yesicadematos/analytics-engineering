@@ -39,6 +39,12 @@ analytics_engineering:
 
 4. `dbt build`
 
+## Documentación
+- [Configuración del entorno](docs/01_project_setup.md)
+- [Carga a Snowflake](docs/02_data_ingestion.md)
+- [Modelado con dbt y DuckDB](docs/03_dbt_duckdb_local.md)
+- [Guía de comandos](docs/comandos.md)
+
 ## Pendiente
 - [ ] Ejecutar las cargas restantes y los modelos en Snowflake
 
