@@ -32,7 +32,7 @@ workspace.analytics (8 vistas y 2 tablas)
 
 ## Carga RAW
 
-El script `databricks/01_carga_raw.py` carga los CSV desde el volumen `workspace.raw.landing` hacia 9 tablas en `workspace.raw`.
+El script `databricks/01_carga_raw.ipynb` carga los CSV desde el volumen `workspace.raw.landing` hacia 9 tablas en `workspace.raw`.
 
 - Todas las columnas quedan como texto.
 - La opción `multiLine` permite leer comentarios de reseñas con saltos de línea.
@@ -64,14 +64,14 @@ En `_sources.yml`, la base se elige según `target.type`. Así, el mismo código
 El target `databricks` en `profiles.yml` usa `auth_type: oauth`; no necesita un token. Ejemplo con host y `http_path` ficticios:
 
 ```yaml
-databricks:
+analytics_engineering:
   target: databricks
   outputs:
     databricks:
       type: databricks
       catalog: workspace
       schema: analytics
-      host: https://example.cloud.databricks.com
+      host: example.cloud.databricks.com
       http_path: /sql/1.0/warehouses/example
       auth_type: oauth
 ```
